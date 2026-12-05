@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiberloop — From waste to value</title>
+<style>
+:root{--g:#133c31;--g2:#1f6b52;--lime:#c8e86a;--bg:#f4f3ec;--mint:#dcebde;--mut:#5f6d67}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--g);line-height:1.5}
+header{background:var(--g);color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-weight:800;font-size:22px}.logo span{color:var(--lime)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{background:none;border:0;color:#fff;padding:8px 12px;border-radius:99px;cursor:pointer;font:inherit}
+nav button.on{background:var(--lime);color:var(--g);font-weight:700}
+main{max-width:1000px;margin:auto;padding:24px 16px}
+section{display:none}section.on{display:block}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin-bottom:14px}h2{margin-bottom:12px}
+.hero{background:var(--g);color:#fff;border-radius:20px;padding:36px 24px;margin-bottom:24px}
+.hero p{max-width:520px;margin-bottom:20px}
+.btn{background:var(--lime);color:var(--g);border:0;border-radius:99px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;padding:18px}
+.tag{display:inline-block;background:var(--mint);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
+.muted{color:var(--mut);font-size:14px;margin-bottom:10px}
+input,select{width:100%;padding:11px;border:1px solid #c5d0ca;border-radius:10px;font:inherit;background:#fff;color:var(--g)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+form{display:grid;gap:12px;max-width:480px}label{font-weight:600;font-size:14px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.steps span{padding:4px 10px;border-radius:99px;background:#e6e6df;font-size:12px}
+.steps span.done{background:var(--g2);color:#fff}
+#toast{position:fixed;bottom:20px;left:16px;right:16px;max-width:420px;margin:auto;background:var(--g);color:#fff;padding:12px 16px;border-radius:12px;display:none;text-align:center}
+h2.sec{margin-top:32px}
+.card h3{margin-bottom:4px}.card .btn{margin-top:4px}
+.grid .card{box-shadow:0 2px 10px rgba(19,60,49,.07)}
+.dark{background:var(--g);color:#fff}.dark .muted{color:#cddad2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stats div{background:var(--mint);border-radius:14px;padding:12px;text-align:center;font-size:13px}.stats b{display:block;font-size:24px}
+@media(max-width:500px){header{padding:10px 12px}nav button{padding:6px 8px;font-size:14px}}
+footer{text-align:center;padding:24px 16px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">FIBER<span>LOOP</span></div>
+  <nav>
+    <button data-p="home">Home</button>
+    <button data-p="market">Marketplace</button>
+    <button data-p="add">List waste</button>
+    <button data-p="orders">Orders</button>
+  </nav>
+</header>
+<main>
+  <section id="home">
+    <div class="hero">
+      <h1>From waste<br>to value.</h1>
+      <p>A smarter B2B bridge between textile waste suppliers and recyclers.</p>
+      <button class="btn" data-p="market">Browse materials</button>
+    </div>
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">1</span><h3>List</h3><p class="muted">Supplier adds material type, weight, quality and quantity.</p></div>
+      <div class="card"><span class="tag">2</span><h3>Discover</h3><p class="muted">Recyclers browse structured listings.</p></div>
+      <div class="card"><span class="tag">3</span><h3>Connect</h3><p class="muted">Both sides agree on purchase details.</p></div>
+      <div class="card"><span class="tag">4</span><h3>Track</h3><p class="muted">Batch and order records stay together.</p></div>
+    </div>
+    <h2 class="sec">Who it is for</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">SUPPLY SIDE</span><h3>Garment &amp; textile businesses</h3><p class="muted">List production scraps and leftover materials, and reach recycling partners.</p></div>
+      <div class="card"><span class="tag">DEMAND SIDE</span><h3>Recyclers &amp; processors</h3><p class="muted">Discover materials, compare listings and coordinate purchases.</p></div>
+    </div>
+    <h2 class="sec">Traceable by design</h2>
+    <div class="grid">
+      <div class="card dark"><h3>Batch ID</h3><p class="muted">Identifies one listed lot of textile waste.</p></div>
+      <div class="card dark"><h3>Order ID</h3><p class="muted">Identifies one purchase between supplier and recycler.</p></div>
+      <div class="card"><span class="tag">FUTURE</span><h3>QR records</h3><p class="muted">Planned: scan a code to open a batch record.</p></div>
+    </div>
+    <h2 class="sec">Business model (planned)</h2>
+    <div class="grid">
+      <div class="card"><h3>Transaction fee</h3><p class="muted">A small fee on completed orders.</p></div>
+      <div class="card"><h3>Subscription</h3><p class="muted">Optional paid tools for frequent users.</p></div>
+      <div class="card"><h3>Value-added services</h3><p class="muted">Reporting, analytics or logistics coordination.</p></div>
+    </div>
+    <h2 class="sec">Team Risers</h2>
+    <div class="grid">
+      <div class="card">Md. Mofassel Haque Nahian</div><div class="card">MD. Fahim Hasan</div>
+      <div class="card">Mohammad Tashfeen Hasan</div><div class="card">Riaz Ahmad</div>
+    </div>
+    <p style="margin-top:20px">Aligned with <b>UN SDG 12.5</b>: reducing waste through prevention, reduction, recycling and reuse.</p>
+  </section>
+  <section id="market">
+    <h2>Marketplace</h2>
+    <div class="stats"><div><b id="n1">0</b>Open listings</div><div><b id="n2">0</b>kg available</div><div><b id="n3">0</b>Orders</div></div>
+    <div class="filters">
+      <input id="q" placeholder="Search material or location" aria-label="Search">
+      <select id="mat" aria-label="Material"><option value="">All materials</option><option>Cotton</option><option>Polyester</option><option>Denim</option><option>Mixed fabric</option></select>
+    </div>
+    <div class="grid" id="list"></div>
+  </section>
+  <section id="add">
+    <h2>List your textile waste</h2>
+    <form id="form">
+      <label>Material<select name="m"><option>Cotton</option><option>Polyester</option><option>Denim</option><option>Mixed fabric</option></select></label>
+      <label>Quantity (kg)<input name="kg" type="number" min="1" required></label>
+      <label>Quality<select name="ql"><option>Sorted / reusable</option><option>Unsorted</option><option>Mixed, needs cleaning</option></select></label>
+      <label>Location<input name="loc" required placeholder="e.g. Gazipur"></label>
+      <button class="btn">Add listing</button>
+    </form>
+  </section>
+  <section id="orders">
+    <h2>Orders</h2>
+    <div class="grid" id="olist"></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<footer>Team Risers · AetherMind 2026 · Frontend prototype with sample data. Nothing is saved.</footer>
+<script>
+// Round 1 static mockup: sample data held in the page only. No backend, database or AI.
+const listings=[
+ {m:"Cotton",kg:500,ql:"Sorted / reusable",loc:"Gazipur"},
+ {m:"Denim",kg:320,ql:"Sorted / reusable",loc:"Narayanganj"},
+ {m:"Polyester",kg:750,ql:"Unsorted",loc:"Savar"},
+ {m:"Mixed fabric",kg:210,ql:"Mixed, needs cleaning",loc:"Ashulia"}
+].map((x,i)=>({...x,id:"BATCH-000"+(i+1),open:true}));
+const orders=[];
+const $=s=>document.querySelector(s);
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function go(p){
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===p));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  scrollTo(0,0);
+}
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e.t);e.t=setTimeout(()=>e.style.display="none",2500)}
+function drawList(){
+  const q=$("#q").value.toLowerCase(),m=$("#mat").value,box=$("#list");box.replaceChildren();
+  listings.filter(x=>(!m||x.m===m)&&(x.m+" "+x.loc).toLowerCase().includes(q)).forEach(x=>{
+    const c=el("div","","card");
+    c.append(el("span",x.id,"tag"),el("h3",x.m+" waste"),el("p",x.kg+" kg · "+x.ql,"muted"),el("p","📍 "+x.loc,"muted"));
+    if(x.open){const b=el("button","Request order","btn");b.onclick=()=>{
+      x.open=false;const id="ORDER-"+String(orders.length+1).padStart(4,"0");
+      orders.push({id,x,step:0});drawList();drawOrders();toast(id+" created for "+x.id)};c.append(b)}
+    else c.append(el("b","Order requested"));
+    box.append(c)});
+  const open=listings.filter(x=>x.open);
+  $("#n1").textContent=open.length;$("#n2").textContent=open.reduce((t,x)=>t+Number(x.kg),0);$("#n3").textContent=orders.length;
+  if(!box.children.length)box.append(el("p","No listings match your search."));
+}
+function drawOrders(){
+  const box=$("#olist");box.replaceChildren();
+  if(!orders.length)box.append(el("p","No orders yet. Request one from the Marketplace."));
+  const names=["Requested","Confirmed","In transit","Delivered"];
+  orders.forEach(o=>{
+    const c=el("div","","card"),s=el("div","","steps");
+    names.forEach((n,i)=>s.append(el("span",n,i<=o.step?"done":"")));
+    c.append(el("span",o.id,"tag"),el("h3",o.x.m+" · "+o.x.kg+" kg"),el("p","Material lot: "+o.x.id,"muted"),s);
+    if(o.step<3){const b=el("button","Next status (demo)","btn");b.style.marginTop="12px";b.onclick=()=>{o.step++;drawOrders()};c.append(b)}
+    box.append(c)});
+}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>go(b.dataset.p));
+$("#q").oninput=$("#mat").onchange=drawList;
+$("#form").onsubmit=e=>{
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const id="BATCH-"+String(listings.length+1).padStart(4,"0");
+  listings.push({...d,id,open:true});e.target.reset();$("#q").value="";$("#mat").value="";drawList();go("market");toast(id+" added")};
+drawList();drawOrders();go("home");
+</script>
+</body>
+</html>
